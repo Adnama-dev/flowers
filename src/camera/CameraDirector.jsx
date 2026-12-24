@@ -93,7 +93,7 @@ export default function CameraDirector() {
       if (s.drag) {
         const dx = e.clientX - s.drag.x, dy = e.clientY - s.drag.y
         s.moved = Math.max(s.moved, Math.hypot(dx, dy))
-        s.yawT = s.drag.yaw - dx * 0.004
+        s.yawT = s.drag.yaw + dx * 0.004
         s.pitchT = THREE.MathUtils.clamp(s.drag.pitch - dy * 0.003, -0.5, 0.45)
         s.lastInput = live.time
         el.style.cursor = 'grabbing'
